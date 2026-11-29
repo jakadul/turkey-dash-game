@@ -33,6 +33,7 @@ export function newRun() {
     escaped: false,
     trail: [],
     spottedSaid: false,
+    farmerGap: 220,
   };
 }
 
@@ -79,6 +80,7 @@ export function updateRun(run, dt, inputs) {
   farmer.x = Math.min(300, Math.max(-60, farmer.x + pull));
   farmer.anim += dt * (run.speed / 34);
   farmer.spotted = Math.max(0, farmer.spotted - dt);
+  run.farmerGap = farmer.gap;
   if (farmer.gap < 150) farmer.spotted = Math.max(farmer.spotted, 0.6);
 
   // farmer catches: lives lost, brief invulnerability, farmer pushed back
